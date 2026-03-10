@@ -21,13 +21,10 @@ type CartContextType = {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-
   const [cart, setCart] = useState<CartItem[]>([]);
 
-  // load cart
   useEffect(() => {
     const stored = localStorage.getItem("cart");
-
     if (stored) {
       try {
         setCart(JSON.parse(stored));
@@ -37,17 +34,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // save cart
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (product: any) => {
-
     setCart((prev) => {
-
       const existing = prev.find((item) => item.id === product.id);
-
       if (existing) {
         return prev.map((item) =>
           item.id === product.id
@@ -55,7 +48,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             : item
         );
       }
-
       return [
         ...prev,
         {
@@ -74,16 +66,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (id: number | string, quantity: number) => {
-
     if (quantity <= 0) {
       removeFromCart(id);
       return;
     }
-
     setCart((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, quantity } : item
-      )
+      prev.map((item) => (item.id === id ? { ...item, quantity } : item))
     );
   };
 
@@ -99,12 +87,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useCart() {
-
   const context = useContext(CartContext);
-
   if (!context) {
     throw new Error("useCart must be used within CartProvider");
   }
-
   return context;
 }
