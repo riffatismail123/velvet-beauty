@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FiShoppingBag, FiUser, FiMenu, FiX } from "react-icons/fi";
+import { FiShoppingBag, FiUser, FiMenu, FiX, FiMail } from "react-icons/fi";
 import { BsCart3 } from "react-icons/bs";
 import { RiSparklingLine } from "react-icons/ri";
-import { useCart } from "@/context/CartContext"; // <- Import your CartContext
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { cart } = useCart(); // <- Get cart state
+  const { cart } = useCart();
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
@@ -25,6 +25,7 @@ export default function Navbar() {
   const navLinks = [
     { href: "/", label: "Home", icon: <FiShoppingBag className="mr-1" /> },
     { href: "/products", label: "Products", icon: <RiSparklingLine className="mr-1" /> },
+    { href: "/contact", label: "Contact", icon: <FiMail className="mr-1" /> }, // ✅ Added
     { href: "/admin", label: "Admin", icon: <FiUser className="mr-1" /> },
   ];
 
@@ -38,6 +39,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
+
         {/* Logo */}
         <Link href="/">
           <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2">
@@ -89,7 +91,7 @@ export default function Navbar() {
             </motion.div>
           </Link>
 
-          {/* Login/Signup Button */}
+          {/* Login Button */}
           <Link href="/login">
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -120,6 +122,7 @@ export default function Navbar() {
           className="md:hidden bg-white/95 backdrop-blur-md absolute top-full left-0 w-full shadow-lg"
         >
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
+
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.div
@@ -132,6 +135,7 @@ export default function Navbar() {
                 </motion.div>
               </Link>
             ))}
+
             <Link href="/cart">
               <motion.div
                 whileTap={{ scale: 0.95 }}
@@ -141,6 +145,7 @@ export default function Navbar() {
                 <BsCart3 className="mr-1" /> Cart ({totalItems})
               </motion.div>
             </Link>
+
             <Link href="/login">
               <motion.button
                 whileTap={{ scale: 0.95 }}
@@ -150,6 +155,7 @@ export default function Navbar() {
                 Login
               </motion.button>
             </Link>
+
           </div>
         </motion.div>
       )}
